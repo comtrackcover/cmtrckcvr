@@ -1,0 +1,24 @@
+EMAILS WITHOUT A SERVER OR DATABASE (EmailJS, free plan) - one-time setup, about 10 minutes
+
+Every "Send enquiry" and "Place order" sends TWO emails:
+  1. To you (info@comtrackcover.co.za): the numbered customer record with all their information.
+  2. To the customer: a confirmation (their ID number is hidden except the last 4 digits).
+The free plan allows 200 emails a month, which is about 100 submissions.
+
+1. Go to emailjs.com, create a free account and log in.
+2. Email Services > Add New Service > choose Gmail (or Outlook / your own mailbox) > connect it. Copy the Service ID.
+3. Email Templates > Create New Template. Fill in exactly:
+     To Email   : {{to_email}}
+     From Name  : Comtrack Funeral Cover
+     Reply To   : {{reply_to}}
+     Subject    : {{subject}}
+     Content    : {{{receipt_html}}}        <- THREE curly brackets on each side
+   Save, then copy the Template ID.
+4. Account > General: copy your Public Key.
+5. Open script.js and paste the three values at the top:
+     emailjs:{publicKey:"YOUR_PUBLIC_KEY",serviceId:"YOUR_SERVICE_ID",templateId:"YOUR_TEMPLATE_ID"}
+6. Test: open the site with VS Code Live Server, send an enquiry with your own email address and check both inboxes
+   (look in spam the first time).
+
+Until step 5 is done, the pop-up still works and tells the customer to press "Email it to us",
+which opens their email app with the full record ready to send to you.
